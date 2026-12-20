@@ -11,5 +11,5 @@ declare const _default: NativeFunction<[{
     type: ArgType.TextChannel;
     required: true;
     rest: false;
-}], true>;
+}], true, true>;
 export default _default;

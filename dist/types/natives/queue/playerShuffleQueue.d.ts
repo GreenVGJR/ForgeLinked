@@ -5,5 +5,5 @@ declare const _default: NativeFunction<[{
     type: ArgType.Guild;
     required: false;
     rest: false;
-}], true>;
+}], true, false>;
 export default _default;

@@ -321,6 +321,56 @@ export class ForgeLinked extends ForgeExtension {
     this.pendingAutoplay.delete(guildId)
   }
 
+  /**
+   * Try to get a player onto a connected node: switch to an active node when
+   * one exists, otherwise force-reconnect the registered nodes and wait
+   * briefly for one to come back. Returns false when no node is reachable.
+   */
+  async reconnectPlayerToActiveNode(player: Player): Promise<boolean> {
+    if (player.node?.connected) return true
+    if (!this.lavalink) return false
+
+    const manager = this.lavalink.nodeManager as any
+    const attempted = new Set<string>()
+    let forced = false
+    const deadline = Date.now() + 5000
+
+    while (Date.now() < deadline) {
+      if (player.node?.connected) return true
+
+      const voice = (player as any).voice
+      if (voice?.endpoint && voice?.sessionId && voice?.token) {
+        const active = Array.from(manager.nodes.values() as Iterable<any>)
+          .filter(
+            (node) => node.connected && node.id !== player.node?.id && !attempted.has(node.id),
+          )
+          .sort((a, b) => (a.stats?.players ?? 0) - (b.stats?.players ?? 0))
+        for (const node of active) {
+          attempted.add(node.id)
+          try {
+            await player.changeNode(node.id)
+            if (player.node?.connected) return true
+          } catch {
+            // Try the next active node.
+          }
+        }
+      }
+
+      if (!forced) {
+        forced = true
+        try {
+          await manager.connectAll()
+        } catch {
+          // No registered nodes (or all already connected); polling below decides.
+        }
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 200))
+    }
+
+    return !!player.node?.connected
+  }
+
   private _getAutoplayState(guildId: string): AutoplayState {
     let state = this.autoplayState.get(guildId)
     if (!state) {

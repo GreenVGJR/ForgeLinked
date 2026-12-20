@@ -17,5 +17,5 @@ declare const _default: NativeFunction<[{
     type: ArgType.String;
     required: false;
     rest: false;
-}], true>;
+}], true, true>;
 export default _default;

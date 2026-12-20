@@ -42,7 +42,7 @@ exports.default = new forgescript_1.NativeFunction({
             const player = lavalink.getPlayer(guildId.id);
             if (!player)
                 return this.customError('Player not found for this guild.');
-            if (!player.node?.connected)
+            if (!(await extension.reconnectPlayerToActiveNode(player)))
                 return this.customError('Lavalink node is not connected. Please wait for the node to reconnect.');
             if (!player.connected) {
                 try {

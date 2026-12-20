@@ -47,5 +47,5 @@ declare const _default: NativeFunction<[{
     enum: typeof Gain;
     required: true;
     rest: false;
-}], true>;
+}], true, true>;
 export default _default;

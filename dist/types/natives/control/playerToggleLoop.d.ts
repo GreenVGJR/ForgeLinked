@@ -17,5 +17,5 @@ declare const _default: NativeFunction<[{
     enum: typeof LoopMode;
     required: true;
     rest: false;
-}], true>;
+}], true, false>;
 export default _default;

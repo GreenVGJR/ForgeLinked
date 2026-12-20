@@ -18,5 +18,5 @@ declare const _default: NativeFunction<[{
     enum: typeof AudioOutput;
     required: true;
     rest: false;
-}], true>;
+}], true, true>;
 export default _default;

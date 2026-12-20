@@ -37,11 +37,22 @@ require('dotenv').config()
 const lavalink = new ForgeLinked({
   nodes: [
     {
+      id: 'vinster',
+      host: "freelavalinkvinster.in",
+      port: 443,
+      authorization: "youshallnotpass",
+      secure: true,
+      closeOnError: false,
+      retryAmount: 5,
+      retryDelay: 5000,
+    },
+    {
       id: 'serenetia',
       host: 'lavalinkv4.serenetia.com',
       port: 443,
       authorization: 'https://seretia.link/discord',
       secure: true,
+      closeOnError: false,
       retryAmount: 5,
       retryDelay: 5000,
     },

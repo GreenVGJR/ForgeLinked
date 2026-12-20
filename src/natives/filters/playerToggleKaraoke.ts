@@ -48,7 +48,8 @@ export default new NativeFunction({
   output: ArgType.Json,
   async execute(ctx, [guildId, level, monoLevel, filterBand, filterWidth]) {
     try {
-      const linked = ctx.client.getExtension(ForgeLinked, true)?.lavalink
+      const extension = ctx.client.getExtension(ForgeLinked, true)
+      const linked = extension?.lavalink
       if (!linked) return this.customError('ForgeLinked is not initialized')
       if (!guildId) guildId = ctx.guild
       if (!guildId)
@@ -57,7 +58,7 @@ export default new NativeFunction({
         )
       const player = linked.getPlayer(guildId.id)
       if (!player) return this.customError('Player not found')
-      if (!player.node?.connected)
+      if (!(await extension.reconnectPlayerToActiveNode(player)))
         return this.customError(
           'Lavalink node is not connected. Please wait for the node to reconnect.',
         )

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
 
 export const localSearchUserAgent =
-  'Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0'
+  'Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/164.0'
 
 const spotifyTotpSecret = ',7/*F("rLJ2oxaKL^f+E1xvP@N'
 const spotifyTotpVersion = 61

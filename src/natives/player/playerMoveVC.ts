@@ -28,11 +28,12 @@ export default new NativeFunction({
   output: ArgType.Boolean,
   async execute(ctx, [guildId, newVoiceChannelId]) {
     try {
-      const linked = ctx.client.getExtension(ForgeLinked, true)?.lavalink
+      const extension = ctx.client.getExtension(ForgeLinked, true)
+      const linked = extension?.lavalink
       if (!linked) return this.customError('ForgeLinked is not initialized')
       const player = linked.getPlayer(guildId.id)
       if (!player) return this.customError('Player not found')
-      if (!player.node?.connected)
+      if (!(await extension.reconnectPlayerToActiveNode(player)))
         return this.customError(
           'Lavalink node is not connected. Please wait for the node to reconnect.',
         )

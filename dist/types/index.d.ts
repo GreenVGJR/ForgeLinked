@@ -90,6 +90,12 @@ export declare class ForgeLinked extends ForgeExtension {
     private _emitError;
     /** Drop all cached/in-flight autoplay work for a guild. */
     clearAutoplayState(guildId: string): void;
+    /**
+     * Try to get a player onto a connected node: switch to an active node when
+     * one exists, otherwise force-reconnect the registered nodes and wait
+     * briefly for one to come back. Returns false when no node is reachable.
+     */
+    reconnectPlayerToActiveNode(player: Player): Promise<boolean>;
     private _getAutoplayState;
     private _autoplayTrackKey;
     /**

@@ -27,18 +27,20 @@ exports.default = new forgescript_1.NativeFunction({
     output: forgescript_1.ArgType.Boolean,
     async execute(ctx, [guildId, position]) {
         try {
-            const linked = ctx.client.getExtension(index_js_1.ForgeLinked, true)?.lavalink;
+            const extension = ctx.client.getExtension(index_js_1.ForgeLinked, true);
+            const linked = extension?.lavalink;
             if (!linked)
                 return this.customError('ForgeLinked is not initialized');
+            if (!guildId)
+                return this.customError('Invalid guild');
             const player = linked.getPlayer(guildId.id);
             if (!player)
                 return this.customError('Player not found');
-            if (!player.node?.connected)
+            if (!(await extension.reconnectPlayerToActiveNode(player)))
                 return this.customError('Lavalink node is not connected. Please wait for the node to reconnect.');
             if (!player.queue.current)
                 return this.customError('No track is currently playing');
-            if (position < 0)
-                return this.customError('Position must be 0 or greater');
+            position = Math.max(0, position);
             await player.seek(position);
             return this.success(true);
         }
