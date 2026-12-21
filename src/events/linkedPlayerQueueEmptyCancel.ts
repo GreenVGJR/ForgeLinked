@@ -14,10 +14,11 @@ export default new ForgeLinkedEventHandler({
       'linkedPlayerQueueEmptyCancel',
     )
     const guild = this.guilds.cache.get(player.guildId) as Guild
+    const channel = player.textChannelId ? this.channels.cache.get(player.textChannelId) : undefined
 
     for (const command of commands) {
       Interpreter.run({
-        obj: guild,
+        obj: channel ?? guild,
         client: this,
         command,
         data: command.compiled.code,

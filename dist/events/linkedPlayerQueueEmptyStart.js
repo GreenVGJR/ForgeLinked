@@ -10,9 +10,10 @@ exports.default = new ForgeLinkedEventManager_1.ForgeLinkedEventHandler({
     listener(player, timeoutMs) {
         const commands = this.getExtension(__1.ForgeLinked, true).commands.get('linkedPlayerQueueEmptyStart');
         const guild = this.guilds.cache.get(player.guildId);
+        const channel = player.textChannelId ? this.channels.cache.get(player.textChannelId) : undefined;
         for (const command of commands) {
             forgescript_1.Interpreter.run({
-                obj: guild,
+                obj: channel ?? guild,
                 client: this,
                 command,
                 data: command.compiled.code,
