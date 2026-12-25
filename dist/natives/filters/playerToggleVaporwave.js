@@ -6,7 +6,7 @@ exports.default = new forgescript_1.NativeFunction({
     name: '$playerToggleVaporwave',
     description: 'Enables / Disables a Vaporwave-like filter Effect. Disables/Overrides both: custom and nightcore Filter',
     version: '2.1.0',
-    brackets: true,
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -54,7 +54,7 @@ exports.default = new forgescript_1.NativeFunction({
                 return this.customError('Player not found');
             if (!(await extension.reconnectPlayerToActiveNode(player)))
                 return this.customError('Lavalink node is not connected. Please wait for the node to reconnect.');
-            await player.filterManager.toggleVaporwave(speed, pitch, rate);
+            await player.filterManager.toggleVaporwave(speed ?? undefined, pitch ?? undefined, rate ?? undefined);
             return this.successJSON({
                 success: true,
                 active: player.filterManager.filters.vaporwave,

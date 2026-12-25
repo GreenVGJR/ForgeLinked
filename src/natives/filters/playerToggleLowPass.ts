@@ -6,7 +6,7 @@ export default new NativeFunction({
   name: '$playerToggleLowPass',
   description: 'Enables / Disables the LowPass effect',
   version: '2.1.0',
-  brackets: true,
+  brackets: false,
   unwrap: true,
   args: [
     {
@@ -41,7 +41,7 @@ export default new NativeFunction({
         return this.customError(
           'Lavalink node is not connected. Please wait for the node to reconnect.',
         )
-      await player.filterManager.toggleLowPass(smoothing as number | undefined)
+      await player.filterManager.toggleLowPass(smoothing ?? undefined)
       return this.successJSON({
         success: true,
         active: player.filterManager.filters.lowPass,

@@ -6,7 +6,7 @@ export default new NativeFunction({
   name: '$playerVoiceID',
   aliases: ['$playerConnectedVC'],
   description: 'Get the voice channel ID the player is connected to',
-  version: '2.1.0',
+  version: '3.0.0',
   brackets: false,
   unwrap: true,
   args: [

@@ -6,7 +6,7 @@ export default new NativeFunction({
   name: '$playerToggleVibrato',
   description: 'Enables / Disables the Vibrato effect',
   version: '2.1.0',
-  brackets: true,
+  brackets: false,
   unwrap: true,
   args: [
     {
@@ -48,10 +48,7 @@ export default new NativeFunction({
         return this.customError(
           'Lavalink node is not connected. Please wait for the node to reconnect.',
         )
-      await player.filterManager.toggleVibrato(
-        frequency as number | undefined,
-        depth as number | undefined,
-      )
+      await player.filterManager.toggleVibrato(frequency ?? undefined, depth ?? undefined)
       return this.successJSON({
         success: true,
         active: player.filterManager.filters.vibrato,

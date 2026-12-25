@@ -12,7 +12,7 @@ exports.default = new forgescript_1.NativeFunction({
     name: '$playerSetLoopMode',
     aliases: ['$playerToggleLoop'],
     description: 'Set repeat mode to off, track, or queue',
-    version: '2.1.0',
+    version: '3.0.0',
     brackets: false,
     unwrap: true,
     args: [

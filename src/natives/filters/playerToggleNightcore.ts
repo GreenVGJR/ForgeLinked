@@ -7,7 +7,7 @@ export default new NativeFunction({
   description:
     'Enables / Disables a Nightcore-like filter Effect. Disables/Overrides both: custom and Vaporwave Filter',
   version: '2.1.0',
-  brackets: true,
+  brackets: false,
   unwrap: true,
   args: [
     {
@@ -57,9 +57,9 @@ export default new NativeFunction({
           'Lavalink node is not connected. Please wait for the node to reconnect.',
         )
       await player.filterManager.toggleNightcore(
-        speed as number | undefined,
-        pitch as number | undefined,
-        rate as number | undefined,
+        speed ?? undefined,
+        pitch ?? undefined,
+        rate ?? undefined,
       )
       return this.successJSON({
         success: true,

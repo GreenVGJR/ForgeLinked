@@ -6,7 +6,7 @@ exports.default = new forgescript_1.NativeFunction({
     name: '$playerToggleKaraoke',
     description: 'Enable / Disables a Karaoke like Filter Effect',
     version: '2.1.0',
-    brackets: true,
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -61,7 +61,7 @@ exports.default = new forgescript_1.NativeFunction({
                 return this.customError('Player not found');
             if (!(await extension.reconnectPlayerToActiveNode(player)))
                 return this.customError('Lavalink node is not connected. Please wait for the node to reconnect.');
-            await player.filterManager.toggleKaraoke(level, monoLevel, filterBand, filterWidth);
+            await player.filterManager.toggleKaraoke(level ?? undefined, monoLevel ?? undefined, filterBand ?? undefined, filterWidth ?? undefined);
             return this.successJSON({
                 success: true,
                 active: player.filterManager.filters.karaoke,

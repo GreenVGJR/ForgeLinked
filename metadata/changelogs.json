@@ -423,5 +423,22 @@
       "timestamp": "2026-12-25T06:43:40.829Z",
       "author": "GreenVGJR"
     }
+  ],
+  "3.0.1": [
+    {
+      "message": "Bump version to 3.0.1",
+      "timestamp": "2026-12-25T06:43:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Make brackets optional for $playerNodeStats and filter toggles ($playerToggleKaraoke, $playerToggleLowPass, $playerToggleNightcore, $playerToggleRotation, $playerToggleTremolo, $playerToggleVaporwave, $playerToggleVibrato)",
+      "timestamp": "2026-12-25T06:42:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Update $playerSetLoopMode, $playerReconnect, and $playerVoiceID version to 3.0.0",
+      "timestamp": "2026-12-25T06:41:40.829Z",
+      "author": "GreenVGJR"
+    }
   ]
 }

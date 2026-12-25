@@ -6,7 +6,7 @@ export default new NativeFunction({
   name: '$playerToggleKaraoke',
   description: 'Enable / Disables a Karaoke like Filter Effect',
   version: '2.1.0',
-  brackets: true,
+  brackets: false,
   unwrap: true,
   args: [
     {
@@ -63,10 +63,10 @@ export default new NativeFunction({
           'Lavalink node is not connected. Please wait for the node to reconnect.',
         )
       await player.filterManager.toggleKaraoke(
-        level as number | undefined,
-        monoLevel as number | undefined,
-        filterBand as number | undefined,
-        filterWidth as number | undefined,
+        level ?? undefined,
+        monoLevel ?? undefined,
+        filterBand ?? undefined,
+        filterWidth ?? undefined,
       )
       return this.successJSON({
         success: true,

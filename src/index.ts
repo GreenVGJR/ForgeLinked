@@ -103,7 +103,7 @@ type AutoplayState = {
 export class ForgeLinked extends ForgeExtension {
   name = 'ForgeLinked'
   description = 'ForgeScript integration with lavalink-client'
-  version = '3.0.0'
+  version = '3.0.1'
 
   public client!: ForgeClient
   public lavalink!: LavalinkManager

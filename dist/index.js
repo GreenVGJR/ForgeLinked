@@ -17,7 +17,7 @@ class ForgeLinked extends forgescript_1.ForgeExtension {
     options;
     name = 'ForgeLinked';
     description = 'ForgeScript integration with lavalink-client';
-    version = '3.0.0';
+    version = '3.0.1';
     client;
     lavalink;
     commands;

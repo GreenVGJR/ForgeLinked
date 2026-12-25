@@ -6,7 +6,7 @@ exports.default = new forgescript_1.NativeFunction({
     name: '$playerToggleVibrato',
     description: 'Enables / Disables the Vibrato effect',
     version: '2.1.0',
-    brackets: true,
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -47,7 +47,7 @@ exports.default = new forgescript_1.NativeFunction({
                 return this.customError('Player not found');
             if (!(await extension.reconnectPlayerToActiveNode(player)))
                 return this.customError('Lavalink node is not connected. Please wait for the node to reconnect.');
-            await player.filterManager.toggleVibrato(frequency, depth);
+            await player.filterManager.toggleVibrato(frequency ?? undefined, depth ?? undefined);
             return this.successJSON({
                 success: true,
                 active: player.filterManager.filters.vibrato,

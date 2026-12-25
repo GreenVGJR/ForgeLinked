@@ -6,7 +6,7 @@ exports.default = new forgescript_1.NativeFunction({
     name: '$playerReconnect',
     aliases: ['$playerJoinVC'],
     description: 'Reconnect the player to its current voice channel',
-    version: '2.1.0',
+    version: '3.0.0',
     brackets: false,
     unwrap: true,
     args: [

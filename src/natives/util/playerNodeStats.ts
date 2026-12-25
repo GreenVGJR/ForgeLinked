@@ -6,7 +6,7 @@ export default new NativeFunction({
   name: '$playerNodeStats',
   description: 'Get CPU, memory, and other stats of a Lavalink node',
   version: '2.1.0',
-  brackets: true,
+  brackets: false,
   unwrap: true,
   args: [
     {
