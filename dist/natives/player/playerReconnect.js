@@ -4,6 +4,7 @@ const forgescript_1 = require("@tryforge/forgescript");
 const index_js_1 = require("../../index.js");
 exports.default = new forgescript_1.NativeFunction({
     name: '$playerReconnect',
+    aliases: ['$playerJoinVC'],
     description: 'Reconnect the player to its current voice channel',
     version: '2.1.0',
     brackets: false,

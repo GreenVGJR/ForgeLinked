@@ -101,9 +101,9 @@ type AutoplayState = {
 /* -------------------------------------------------------------------------- */
 
 export class ForgeLinked extends ForgeExtension {
-  name = 'ForgeLink'
+  name = 'ForgeLinked'
   description = 'ForgeScript integration with lavalink-client'
-  version = '2.3.0'
+  version = '3.0.0'
 
   public client!: ForgeClient
   public lavalink!: LavalinkManager
@@ -306,7 +306,7 @@ export class ForgeLinked extends ForgeExtension {
 
       this._emitError(error)
     })
-    console.debug(`ForgeLink: Initialized in ${Date.now() - start}ms`)
+    console.debug(`${this.name}: Initialized in ${Date.now() - start}ms`)
   }
 
   private _emitError(error: unknown) {

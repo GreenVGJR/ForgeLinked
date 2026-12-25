@@ -32,6 +32,7 @@ function resolveUrl(playlist: PlaylistSource | null | undefined): string | null 
 export function stampPlaylistTracks(
   tracks: QueueTrackLike[],
   playlist: PlaylistSource | null | undefined,
+  extras?: { durationMs?: number; trackCount?: number },
 ): void {
   const playlistName = resolveName(playlist)
   const playlistUrl = resolveUrl(playlist)
@@ -44,6 +45,8 @@ export function stampPlaylistTracks(
       isPlaylist,
       playlistName,
       playlistUrl,
+      ...(extras?.durationMs != null ? { playlistDuration: String(extras.durationMs) } : {}),
+      ...(extras?.trackCount != null ? { playlistTrackCount: extras.trackCount } : {}),
     }
   }
 }
@@ -70,4 +73,16 @@ export function getPlaylistInfo(track: QueueTrackLike | null | undefined): Playl
     playlistName: isPlaylist ? name : null,
     playlistUrl: isPlaylist ? url : null,
   }
+}
+
+export function getPlaylistDuration(track: QueueTrackLike | null | undefined): string | undefined {
+  const duration = track?.pluginInfo?.clientData?.playlistDuration
+  return typeof duration === 'string' && duration ? duration : undefined
+}
+
+export function getPlaylistTrackCount(
+  track: QueueTrackLike | null | undefined,
+): number | undefined {
+  const count = track?.pluginInfo?.clientData?.playlistTrackCount
+  return typeof count === 'number' && Number.isFinite(count) && count >= 0 ? count : undefined
 }

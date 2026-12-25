@@ -5,6 +5,7 @@ import { ForgeLinked } from '../../index.js'
 export default new NativeFunction({
   name: '$playerTrackDuration',
   description: 'Get the duration (ms) of the current track',
+  deprecated: true,
   version: '2.1.0',
   brackets: false,
   unwrap: true,

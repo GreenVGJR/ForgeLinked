@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.LocalSearchAuthManager = exports.localSearchHeaders = exports.localSearchUserAgent = void 0;
 const node_crypto_1 = __importDefault(require("node:crypto"));
-exports.localSearchUserAgent = 'Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/164.0';
+exports.localSearchUserAgent = 'Mozilla/5.0 (X11; Linux x86_64; rv:164.0) Gecko/20100101 Firefox/164.0';
 const spotifyTotpSecret = ',7/*F("rLJ2oxaKL^f+E1xvP@N';
 const spotifyTotpVersion = 61;
 exports.localSearchHeaders = {

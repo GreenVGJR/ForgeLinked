@@ -5,6 +5,7 @@ import { ForgeLinked } from '../../index.js'
 export default new NativeFunction({
   name: '$playerFilterGetEQ',
   description: 'Get the players equalizer bands',
+  deprecated: true,
   version: '2.3.0',
   brackets: false,
   unwrap: true,

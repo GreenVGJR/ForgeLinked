@@ -1,7 +1,12 @@
 import { ArgType, NativeFunction } from '@tryforge/forgescript'
 
 import { ForgeLinked } from '../../index.js'
-import { getPlaylistInfo } from '../../managers/trackPlaylist.js'
+import {
+  getPlaylistDuration,
+  getPlaylistInfo,
+  getPlaylistTrackCount,
+} from '../../managers/trackPlaylist.js'
+import { type PlaylistSummary, buildTrackSummary } from '../../managers/trackSummary.js'
 
 export default new NativeFunction({
   name: '$playerTrackInfoOf',
@@ -36,6 +41,44 @@ export default new NativeFunction({
         `Index out of bounds — queue has ${player.queue.tracks.length} track(s)`,
       )
     const track = player.queue.tracks[index]
-    return this.successJSON({ ...track, ...track.info, ...getPlaylistInfo(track) })
+    const stamp = getPlaylistInfo(track)
+
+    let playlist: PlaylistSummary
+    if (stamp.isPlaylist) {
+      const matches = player.queue.tracks.filter((t) => {
+        const s = getPlaylistInfo(t)
+        return (
+          s.isPlaylist &&
+          s.playlistName === stamp.playlistName &&
+          s.playlistUrl === stamp.playlistUrl
+        )
+      })
+      playlist = {
+        isPlaylist: true,
+        name: stamp.playlistName ?? '',
+        uri: stamp.playlistUrl ?? '',
+        duration:
+          getPlaylistDuration(track) ??
+          String(matches.reduce((sum, t) => sum + (t.info.duration || 0), 0)),
+        trackCount: getPlaylistTrackCount(track) ?? matches.length,
+        tracks: matches.slice(0, 10).map((t) => buildTrackSummary(t)),
+      }
+    } else {
+      playlist = {
+        isPlaylist: false,
+        name: '',
+        uri: '',
+        duration: '0:00',
+        trackCount: 0,
+        tracks: [],
+      }
+    }
+
+    return this.successJSON({
+      ...buildTrackSummary(track),
+      playlist,
+      index,
+      queueLength: player.queue.tracks.length,
+    })
   },
 })

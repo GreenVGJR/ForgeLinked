@@ -6,6 +6,7 @@ const trackPlaylist_js_1 = require("../../managers/trackPlaylist.js");
 exports.default = new forgescript_1.NativeFunction({
     name: '$playerNextTrack',
     description: 'Get the next upcoming track in the queue',
+    deprecated: true,
     version: '2.1.0',
     brackets: false,
     unwrap: true,

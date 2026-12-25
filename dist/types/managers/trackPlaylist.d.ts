@@ -14,7 +14,12 @@ interface QueueTrackLike {
         [key: string]: any;
     } | null;
 }
-export declare function stampPlaylistTracks(tracks: QueueTrackLike[], playlist: PlaylistSource | null | undefined): void;
+export declare function stampPlaylistTracks(tracks: QueueTrackLike[], playlist: PlaylistSource | null | undefined, extras?: {
+    durationMs?: number;
+    trackCount?: number;
+}): void;
 export declare function markNonPlaylistTracks(tracks: QueueTrackLike[]): void;
 export declare function getPlaylistInfo(track: QueueTrackLike | null | undefined): PlaylistIndicator;
+export declare function getPlaylistDuration(track: QueueTrackLike | null | undefined): string | undefined;
+export declare function getPlaylistTrackCount(track: QueueTrackLike | null | undefined): number | undefined;
 export {};

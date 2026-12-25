@@ -385,9 +385,15 @@ class PlayerRelatingManager {
             url.searchParams.set('media', 'music');
             url.searchParams.set('entity', 'song');
             url.searchParams.set('limit', String(this.relatedFetchLimit(50)));
-            const res = await this.requestJson(url.toString(), {
+            const requestUrl = url.toString();
+            let res = await this.requestJson(requestUrl, {
                 headers: auth_js_1.localSearchHeaders,
             });
+            for (let attempt = 1; attempt < 8 && res.status === 429; attempt++) {
+                res = await this.requestJson(requestUrl, {
+                    headers: auth_js_1.localSearchHeaders,
+                });
+            }
             if (res.status >= 400)
                 continue;
             for (const item of res.data?.results ?? []) {
@@ -568,7 +574,11 @@ class PlayerRelatingManager {
     sourceName(track) {
         const source = String(track.info.sourceName ?? '')
             .toLowerCase()
-            .replace(/\s+/g, '');
+            .replace(/[\s_-]+/g, '');
+        if (source === 'yt')
+            return 'youtube';
+        if (source === 'ytmusic')
+            return 'youtubemusic';
         if (source)
             return source;
         const uri = (track.info.uri ?? '').toLowerCase();

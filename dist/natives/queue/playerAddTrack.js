@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const index_js_1 = require("../../index.js");
 const trackPlaylist_js_1 = require("../../managers/trackPlaylist.js");
+const trackSummary_js_1 = require("../../managers/trackSummary.js");
 exports.default = new forgescript_1.NativeFunction({
     name: '$playerAddTrack',
     description: 'Add a track to a player',
@@ -68,14 +69,38 @@ exports.default = new forgescript_1.NativeFunction({
             if (!result.tracks.length || result.loadType === 'empty') {
                 return this.customError('No results found for the provided query.');
             }
+            const startIndex = player.queue.tracks.length;
+            let playlist;
             if (result.loadType === 'playlist') {
-                (0, trackPlaylist_js_1.stampPlaylistTracks)(result.tracks, result.playlist);
+                const playlistDurationMs = result.tracks.reduce((sum, t) => sum + (t.info.duration || 0), 0);
+                (0, trackPlaylist_js_1.stampPlaylistTracks)(result.tracks, result.playlist, {
+                    durationMs: playlistDurationMs,
+                    trackCount: result.tracks.length,
+                });
                 await player.queue.add(result.tracks);
+                const stamp = (0, trackPlaylist_js_1.getPlaylistInfo)(result.tracks[0]);
+                playlist = {
+                    isPlaylist: true,
+                    name: stamp.playlistName ?? '',
+                    uri: stamp.playlistUrl ?? '',
+                    duration: String(playlistDurationMs),
+                    trackCount: result.tracks.length,
+                    tracks: result.tracks.map((t) => (0, trackSummary_js_1.buildTrackSummary)(t)),
+                };
             }
             else {
                 (0, trackPlaylist_js_1.stampPlaylistTracks)(result.tracks.slice(0, 1), null);
                 await player.queue.add(result.tracks[0]);
+                playlist = {
+                    isPlaylist: false,
+                    name: '',
+                    uri: '',
+                    duration: '0:00',
+                    trackCount: 0,
+                    tracks: [],
+                };
             }
+            const queueLength = player.queue.tracks.length;
             if (!player.playing && !player.paused) {
                 try {
                     await player.play();
@@ -84,35 +109,12 @@ exports.default = new forgescript_1.NativeFunction({
                     return this.customError(`Failed to start playback: ${playErr instanceof Error ? playErr.message : String(playErr)}`);
                 }
             }
-            const requester = result.tracks[0].requester;
-            // Duration helpers
-            const firstTrack = result.tracks[0];
-            const rawDurationMs = firstTrack.info.duration ?? 0;
-            const isStream = firstTrack.info.isStream ?? false;
-            // Total playlist duration in ms (sum of all tracks)
-            const playlistDurationMs = result.loadType === 'playlist'
-                ? result.tracks.reduce((acc, t) => acc + (t.info.duration ?? 0), 0)
-                : rawDurationMs;
             return this.successJSON({
-                status: 'success',
-                type: result.loadType,
-                message: result.loadType === 'playlist'
-                    ? `Queued ${result.tracks.length} tracks from ${result.playlist?.title}`
-                    : `Queued ${firstTrack.info.title}`,
-                isPlaylist: result.loadType === 'playlist',
-                playlistName: result.loadType === 'playlist' ? result.playlist?.title : null,
-                playlistUri: result.loadType === 'playlist' ? result.playlist?.uri : null,
-                trackCount: result.loadType === 'playlist' ? result.tracks.length : 1,
-                trackTitle: result.loadType !== 'playlist' ? firstTrack.info.title : null,
-                trackAuthor: result.loadType !== 'playlist' ? firstTrack.info.author : null,
-                trackUri: result.loadType !== 'playlist' ? firstTrack.info.uri : null,
-                trackImage: firstTrack.info.artworkUrl,
-                trackDuration: isStream ? null : rawDurationMs,
-                trackDurationFormatted: isStream ? 'LIVE' : formatDuration(rawDurationMs),
-                playlistDuration: result.loadType === 'playlist' ? playlistDurationMs : null,
-                playlistDurationFormatted: result.loadType === 'playlist' ? formatDuration(playlistDurationMs) : null,
-                isStream,
-                requester: requester?.id || 'Unknown',
+                ...(0, trackSummary_js_1.buildTrackSummary)(result.tracks[0]),
+                playlist,
+                type: result.loadType === 'playlist' ? 'playlist' : 'track',
+                startIndex,
+                queueLength,
             });
         }
         catch (error) {
@@ -120,14 +122,4 @@ exports.default = new forgescript_1.NativeFunction({
         }
     },
 });
-/** Converts milliseconds to a human-readable HH:MM:SS (or MM:SS) string */
-function formatDuration(ms) {
-    const totalSeconds = Math.floor(ms / 1000);
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-    const mm = String(minutes).padStart(2, '0');
-    const ss = String(seconds).padStart(2, '0');
-    return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
-}
 //# sourceMappingURL=playerAddTrack.js.map

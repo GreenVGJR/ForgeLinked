@@ -1,6 +1,6 @@
 {
   "name": "@tryforge/forge.linked",
-  "version": "2.3.3",
+  "version": "3.0.0",
   "description": "A package to extend forgescript to implement music capabilities via lavalink",
   "main": "dist/index.js",
   "scripts": {
@@ -19,15 +19,15 @@
   "type": "commonjs",
   "author": "Zack-911",
   "license": "GPL-3.0",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.30.1",
   "devDependencies": {
-    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
     "@tryforge/forgescript": "github:tryforge/ForgeScript#dev",
-    "@types/node": "^26.6.11",
-    "discord.js": "^14.28.1",
+    "@types/node": "^26.6.12",
+    "discord.js": "^14.29.0",
     "dotenv": "^18.0.10",
-    "prettier": "^3.10.2",
-    "typescript": "^7.0.2"
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "lavalink-client": "^2.11.2",

@@ -5,6 +5,7 @@ import { ForgeLinked } from '../../index.js'
 export default new NativeFunction({
   name: '$playerTrackThumbnail',
   description: 'Get the thumbnail URL of the current track (if available)',
+  deprecated: true,
   version: '2.1.0',
   brackets: false,
   unwrap: true,

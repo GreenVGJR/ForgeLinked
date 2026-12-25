@@ -4,6 +4,7 @@ import { ForgeLinked } from '../../index.js'
 
 export default new NativeFunction({
   name: '$playerReconnect',
+  aliases: ['$playerJoinVC'],
   description: 'Reconnect the player to its current voice channel',
   version: '2.1.0',
   brackets: false,

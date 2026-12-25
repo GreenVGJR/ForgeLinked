@@ -5,6 +5,7 @@ const index_js_1 = require("../../index.js");
 exports.default = new forgescript_1.NativeFunction({
     name: '$playerTrackDuration',
     description: 'Get the duration (ms) of the current track',
+    deprecated: true,
     version: '2.1.0',
     brackets: false,
     unwrap: true,

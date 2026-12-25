@@ -342,15 +342,85 @@
       "author": "GreenVGJR"
     }
   ],
-  "2.3.3": [
+  "3.0.0": [
     {
-      "message": "Fix: $channelID now resolves to the player's text channel inside linked player and track events",
-      "timestamp": "2026-12-21T10:36:22.175Z",
+      "message": "Bump version to 3.0.0",
+      "timestamp": "2026-12-25T06:58:40.829Z",
       "author": "GreenVGJR"
     },
     {
-      "message": "Chore: Bumped package version to 2.3.3",
-      "timestamp": "2026-12-21T10:35:22.175Z",
+      "message": "Change $playerAddTrack and $playerTrackInfoOf return format",
+      "timestamp": "2026-12-25T06:57:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Deprecated $playerCheckFilterState, $playerTrackDuration, $playerTrackThumbnail, $playerFilterGetEQ, $playerNextTrack, $playerQueueLength",
+      "timestamp": "2026-12-25T06:56:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Rename $playerToggleLoop to $playerSetLoopMode and $playerConnectedVC to $playerVoiceID, old names still work as alias",
+      "timestamp": "2026-12-25T06:55:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "$playerJoinVC removed, still works as alias of $playerReconnect",
+      "timestamp": "2026-12-25T06:54:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Fix $channelID not working on linked events",
+      "timestamp": "2026-12-25T06:53:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Fix \"yt\" and \"ytmusic\" source names not detected",
+      "timestamp": "2026-12-25T06:52:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Add retry for Apple Music rate limit (429)",
+      "timestamp": "2026-12-25T06:51:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerAddTrack and $playerTrackInfoOf return format changed, old keys removed",
+      "timestamp": "2026-12-25T06:50:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerAddTrack removed status, message, trackTitle, trackAuthor, trackUri, trackImage, trackDuration, trackDurationFormatted keys",
+      "timestamp": "2026-12-25T06:49:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerAddTrack playlistName, playlistUri, playlistDuration moved to playlist object, playlist results now fill top-level with first track info",
+      "timestamp": "2026-12-25T06:48:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerAddTrack duration now string, requester now id or null",
+      "timestamp": "2026-12-25T06:47:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerTrackInfoOf removed nested info and pluginInfo",
+      "timestamp": "2026-12-25T06:46:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerTrackInfoOf isPlaylist, playlistName, playlistUrl moved to playlist object",
+      "timestamp": "2026-12-25T06:45:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Breaking change: $playerTrackInfoOf duration now string, requester now id or null",
+      "timestamp": "2026-12-25T06:44:40.829Z",
+      "author": "GreenVGJR"
+    },
+    {
+      "message": "Response shapes:\n```json\n{\n  \"identifier\": \"dQw4w9WgXcQ\",\n  \"title\": \"Never Gonna Give You Up\",\n  \"author\": \"Rick Astley\",\n  \"uri\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n  \"duration\": \"213000\",\n  \"artworkUrl\": \"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg\",\n  \"sourceName\": \"youtube\",\n  \"isStream\": false,\n  \"isSeekable\": true,\n  \"requester\": \"123456789012345678\",\n  \"playlist\": {\n    \"isPlaylist\": false,\n    \"name\": \"\",\n    \"uri\": \"\",\n    \"duration\": \"0:00\",\n    \"trackCount\": 0,\n    \"tracks\": []\n  },\n  \"type\": \"track\",\n  \"startIndex\": 0,\n  \"queueLength\": 1\n}\n```\n```json\n{\n  \"identifier\": \"first-track-id\",\n  \"title\": \"First Track\",\n  \"author\": \"Some Artist\",\n  \"uri\": \"https://soundcloud.com/artist/first-track\",\n  \"duration\": \"180000\",\n  \"artworkUrl\": \"https://i1.sndcdn.com/artworks-xxx.jpg\",\n  \"sourceName\": \"soundcloud\",\n  \"isStream\": false,\n  \"isSeekable\": true,\n  \"requester\": \"123456789012345678\",\n  \"playlist\": {\n    \"isPlaylist\": true,\n    \"name\": \"Lofi Mix\",\n    \"uri\": \"https://soundcloud.com/artist/sets/lofi-mix\",\n    \"duration\": \"600000\",\n    \"trackCount\": 3,\n    \"tracks\": [\n      {\n        \"identifier\": \"first-track-id\",\n        \"title\": \"First Track\",\n        \"author\": \"Some Artist\",\n        \"uri\": \"https://soundcloud.com/artist/first-track\",\n        \"duration\": \"180000\",\n        \"artworkUrl\": \"https://i1.sndcdn.com/artworks-xxx.jpg\",\n        \"sourceName\": \"soundcloud\",\n        \"isStream\": false,\n        \"isSeekable\": true,\n        \"requester\": \"123456789012345678\"\n      },\n      {\n        \"identifier\": \"second-track-id\",\n        \"title\": \"Second Track\",\n        \"author\": \"Some Artist\",\n        \"uri\": \"https://soundcloud.com/artist/second-track\",\n        \"duration\": \"200000\",\n        \"artworkUrl\": \"https://i1.sndcdn.com/artworks-yyy.jpg\",\n        \"sourceName\": \"soundcloud\",\n        \"isStream\": false,\n        \"isSeekable\": true,\n        \"requester\": \"123456789012345678\"\n      },\n      {\n        \"identifier\": \"third-track-id\",\n        \"title\": \"Third Track\",\n        \"author\": \"Some Artist\",\n        \"uri\": \"https://soundcloud.com/artist/third-track\",\n        \"duration\": \"220000\",\n        \"artworkUrl\": \"https://i1.sndcdn.com/artworks-zzz.jpg\",\n        \"sourceName\": \"soundcloud\",\n        \"isStream\": false,\n        \"isSeekable\": true,\n        \"requester\": \"123456789012345678\"\n      }\n    ]\n  },\n  \"type\": \"playlist\",\n  \"startIndex\": 2,\n  \"queueLength\": 5\n}\n```\n```json\n{\n  \"identifier\": \"second-track-id\",\n  \"title\": \"Second Track\",\n  \"author\": \"Some Artist\",\n  \"uri\": \"https://soundcloud.com/artist/second-track\",\n  \"duration\": \"200000\",\n  \"artworkUrl\": \"https://i1.sndcdn.com/artworks-yyy.jpg\",\n  \"sourceName\": \"soundcloud\",\n  \"isStream\": false,\n  \"isSeekable\": true,\n  \"requester\": \"123456789012345678\",\n  \"playlist\": {\n    \"isPlaylist\": true,\n    \"name\": \"Lofi Mix\",\n    \"uri\": \"https://soundcloud.com/artist/sets/lofi-mix\",\n    \"duration\": \"600000\",\n    \"trackCount\": 3,\n    \"tracks\": [\n      {\n        \"identifier\": \"first-track-id\",\n        \"title\": \"First Track\",\n        \"author\": \"Some Artist\",\n        \"uri\": \"https://soundcloud.com/artist/first-track\",\n        \"duration\": \"180000\",\n        \"artworkUrl\": \"https://i1.sndcdn.com/artworks-xxx.jpg\",\n        \"sourceName\": \"soundcloud\",\n        \"isStream\": false,\n        \"isSeekable\": true,\n        \"requester\": \"123456789012345678\"\n      },\n      {\n        \"identifier\": \"second-track-id\",\n        \"title\": \"Second Track\",\n        \"author\": \"Some Artist\",\n        \"uri\": \"https://soundcloud.com/artist/second-track\",\n        \"duration\": \"200000\",\n        \"artworkUrl\": \"https://i1.sndcdn.com/artworks-yyy.jpg\",\n        \"sourceName\": \"soundcloud\",\n        \"isStream\": false,\n        \"isSeekable\": true,\n        \"requester\": \"123456789012345678\"\n      },\n      {\n        \"identifier\": \"third-track-id\",\n        \"title\": \"Third Track\",\n        \"author\": \"Some Artist\",\n        \"uri\": \"https://soundcloud.com/artist/third-track\",\n        \"duration\": \"220000\",\n        \"artworkUrl\": \"https://i1.sndcdn.com/artworks-zzz.jpg\",\n        \"sourceName\": \"soundcloud\",\n        \"isStream\": false,\n        \"isSeekable\": true,\n        \"requester\": \"123456789012345678\"\n      }\n    ]\n  },\n  \"index\": 2,\n  \"queueLength\": 4\n}\n```",
+      "timestamp": "2026-12-25T06:43:40.829Z",
       "author": "GreenVGJR"
     }
   ]

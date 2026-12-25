@@ -15,9 +15,9 @@ const ForgeLinkedCommandManager_js_1 = require("./structures/ForgeLinkedCommandM
 /* -------------------------------------------------------------------------- */
 class ForgeLinked extends forgescript_1.ForgeExtension {
     options;
-    name = 'ForgeLink';
+    name = 'ForgeLinked';
     description = 'ForgeScript integration with lavalink-client';
-    version = '2.3.0';
+    version = '3.0.0';
     client;
     lavalink;
     commands;
@@ -190,7 +190,7 @@ class ForgeLinked extends forgescript_1.ForgeExtension {
             }
             this._emitError(error);
         });
-        console.debug(`ForgeLink: Initialized in ${Date.now() - start}ms`);
+        console.debug(`${this.name}: Initialized in ${Date.now() - start}ms`);
     }
     _emitError(error) {
         if (this.emitter.listenerCount('error') === 0)

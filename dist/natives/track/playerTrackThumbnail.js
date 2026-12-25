@@ -5,6 +5,7 @@ const index_js_1 = require("../../index.js");
 exports.default = new forgescript_1.NativeFunction({
     name: '$playerTrackThumbnail',
     description: 'Get the thumbnail URL of the current track (if available)',
+    deprecated: true,
     version: '2.1.0',
     brackets: false,
     unwrap: true,

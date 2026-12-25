@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const index_js_1 = require("../../index.js");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$playerConnectedVC',
+    name: '$playerVoiceID',
+    aliases: ['$playerConnectedVC'],
     description: 'Get the voice channel ID the player is connected to',
     version: '2.1.0',
     brackets: false,
@@ -37,4 +38,4 @@ exports.default = new forgescript_1.NativeFunction({
         }
     },
 });
-//# sourceMappingURL=playerConnectedVC.js.map
+//# sourceMappingURL=playerVoiceID.js.map

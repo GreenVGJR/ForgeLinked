@@ -5,6 +5,7 @@ const index_js_1 = require("../../index.js");
 exports.default = new forgescript_1.NativeFunction({
     name: '$playerQueueLength',
     description: 'Get the queue length of a player',
+    deprecated: true,
     version: '1.0.0',
     brackets: false,
     unwrap: true,

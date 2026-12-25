@@ -512,9 +512,16 @@ export class PlayerRelatingManager {
       url.searchParams.set('entity', 'song')
       url.searchParams.set('limit', String(this.relatedFetchLimit(50)))
 
-      const res = await this.requestJson<ItunesSearchResponse>(url.toString(), {
+      const requestUrl = url.toString()
+      let res = await this.requestJson<ItunesSearchResponse>(requestUrl, {
         headers: localSearchHeaders,
       })
+
+      for (let attempt = 1; attempt < 8 && res.status === 429; attempt++) {
+        res = await this.requestJson<ItunesSearchResponse>(requestUrl, {
+          headers: localSearchHeaders,
+        })
+      }
 
       if (res.status >= 400) continue
 
@@ -718,7 +725,9 @@ export class PlayerRelatingManager {
   private sourceName(track: Track): string {
     const source = String(track.info.sourceName ?? '')
       .toLowerCase()
-      .replace(/\s+/g, '')
+      .replace(/[\s_-]+/g, '')
+    if (source === 'yt') return 'youtube'
+    if (source === 'ytmusic') return 'youtubemusic'
     if (source) return source
 
     const uri = (track.info.uri ?? '').toLowerCase()

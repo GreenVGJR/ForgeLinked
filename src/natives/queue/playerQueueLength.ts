@@ -5,6 +5,7 @@ import { ForgeLinked } from '../../index.js'
 export default new NativeFunction({
   name: '$playerQueueLength',
   description: 'Get the queue length of a player',
+  deprecated: true,
   version: '1.0.0',
   brackets: false,
   unwrap: true,

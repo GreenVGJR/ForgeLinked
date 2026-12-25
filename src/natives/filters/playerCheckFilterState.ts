@@ -5,6 +5,7 @@ import { ForgeLinked } from '../../index.js'
 export default new NativeFunction({
   name: '$playerCheckFilterState',
   description: 'Check if a player filter is enabled or not',
+  deprecated: true,
   version: '2.1.0',
   brackets: false,
   unwrap: true,

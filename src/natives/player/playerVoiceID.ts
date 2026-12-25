@@ -3,7 +3,8 @@ import { ArgType, NativeFunction } from '@tryforge/forgescript'
 import { ForgeLinked } from '../../index.js'
 
 export default new NativeFunction({
-  name: '$playerConnectedVC',
+  name: '$playerVoiceID',
+  aliases: ['$playerConnectedVC'],
   description: 'Get the voice channel ID the player is connected to',
   version: '2.1.0',
   brackets: false,
